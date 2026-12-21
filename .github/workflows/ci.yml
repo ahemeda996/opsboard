@@ -35,6 +35,6 @@ jobs:
           echo "IMAGE=$IMAGE" >> $GITHUB_ENV
       - uses: aquasecurity/trivy-action@master
         with:
-          image-ref: ghcr.io/${{ github.repository_owner }}/opsboard:${{ github.sha }}
+          image-ref: ${{ env.IMAGE }}
           severity: HIGH,CRITICAL
           exit-code: "0"
